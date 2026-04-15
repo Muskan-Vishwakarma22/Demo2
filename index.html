@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Calculator</title>
+
+  <!-- AdSense Verification / Ad Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9357039039607923"
+     crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #6366f1, #9333ea);
+      font-family: system-ui, sans-serif;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0,0,0,.15);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 24px;
+      color: #333;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    button {
+      background: #6366f1;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    .result { margin-top: 20px; }
+    .improve { color: #16a34a; margin-top: 8px; }
+    .fail { color: #dc2626; font-weight: 600; }
+
+    .ad {
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Grade Calculator</h1>
+    <h2> welcome to the grade calculator </h2>
+    <!-- <h3></h3> -->
+    <input type="number" id="marks" placeholder="Enter marks out of 100" />
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <!-- AdSense Ad Unit -->
+    <div class="ad" id="adBox">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-9357039039607923"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const m = Number(document.getElementById("marks").value);
+      const r = document.getElementById("result");
+
+      if (m < 0 || m > 100 || isNaN(m)) {
+        r.innerHTML = "<div class='fail'>Enter valid marks (0–100)</div>";
+        return;
+      }
+
+      let g, p, need, ng, np;
+
+      if (m >= 85) { g="O"; p=10; }
+      else if (m >= 75) { g="A+"; p=9; need=85-m; ng="O"; np=10; }
+      else if (m >= 65) { g="A"; p=8; need=75-m; ng="A+"; np=9; }
+      else if (m >= 55) { g="B+"; p=7; need=65-m; ng="A"; np=8; }
+      else if (m >= 45) { g="B"; p=6; need=55-m; ng="B+"; np=7; }
+      else if (m >= 35) { g="C"; p=5; need=45-m; ng="B"; np=6; }
+      else {
+        r.innerHTML = "<div class='fail'>Fail<br>Start saving for supplementary exam dear</div>";
+        return;
+      }
+
+      r.innerHTML = `
+        <div><strong>Your grade is ${g}</strong></div>
+        <div>Grade point: ${p}</div>
+        ${need ? `<div class="improve">You need ${need} more marks for ${ng} (${np})</div>` : ""}
+      `;
+    }
+  </script>
+</body>
+</html>
